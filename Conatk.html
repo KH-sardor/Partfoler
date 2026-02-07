@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="./Conatk.css">
+</head>
+<body>
+
+<div class="card active" id="registerCard">
+<h2>Register</h2>
+<div class="error" id="regError"></div>
+<input type="text" id="regUsername" placeholder="Username" />
+<input type="password" id="regPassword" placeholder="Password" />
+<button onclick="handleRegister()">Create Account</button>
+<div class="link" onclick="showLogin()">Back to Login</div>
+</div>
+
+
+
+<div class="card" id="loginCard">
+<h2>Login</h2>
+<div class="error" id="loginError"></div>
+<input type="text" id="loginUsername" placeholder="Username" />
+<input type="password" id="loginPassword" placeholder="Password" />
+<button onclick="handleLogin()">Login</button>
+<div class="link" onclick="showRegister()">Register</div>
+</div>
+
+
+<div class="card" id="dashboardCard">
+<h2>Dashboard</h2>
+<div class="user" id="userDisplay"></div>
+<button onclick="logout()"><a href="Go To Clik"></a></button>
+</div>
+
+
+<script>
+function showRegister() {
+document.getElementById('registerCard').classList.add('active');
+document.getElementById('loginCard').classList.remove('active');
+}
+function showLogin() {
+document.getElementById('loginCard').classList.add('active');
+document.getElementById('registerCard').classList.remove('active');
+}
+
+
+function handleRegister() {
+const username = document.getElementById('regUsername').value.trim();
+const password = document.getElementById('regPassword').value.trim();
+const errorEl = document.getElementById('regError');
+
+
+if (username.length < 3 || password.length < 4) {
+errorEl.textContent = 'Username yoki parol juda qisqa';
+return;
+}
+
+
+localStorage.setItem('account', JSON.stringify({ username, password }));
+errorEl.textContent = '';
+alert('Account created!');
+showLogin();
+}
+
+
+function handleLogin() {
+const username = document.getElementById('loginUsername').value.trim();
+const password = document.getElementById('loginPassword').value.trim();
+const errorEl = document.getElementById('loginError');
+
+
+const account = JSON.parse(localStorage.getItem('account'));
+if (!account || account.username !== username || account.password !== password) {
+errorEl.textContent = 'Login yoki parol xato';
+return;
+}
+
+
+localStorage.setItem('user', JSON.stringify(account));
+errorEl.textContent = '';
+showDashboard(account);
+}
+
+
+function showDashboard(user) {
+document.getElementById('dashboardCard').classList.add('active');
+document.getElementById('userDisplay').textContent = '👤 ' + user.username;
+document.getElementById('registerCard').classList.remove('active');
+document.getElementById('loginCard').classList.remove('active');
+}
+
+
+function logout() {
+localStorage.removeItem('user');
+showLogin();
+}
+
+
+// Check if user already logged in
+window.onload = function() {
+const savedUser = JSON.parse(localStorage.getItem('user'));
+if (savedUser) showDashboard(savedUser);
+};
+</script>
+
+
+</body>
+</html>
